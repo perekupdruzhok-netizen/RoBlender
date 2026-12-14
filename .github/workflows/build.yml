@@ -4,8 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -24,14 +23,14 @@ jobs:
         id: setup-ndk
         with:
           ndk-version: r26d
-      - name: Install cargo-apk
-        run: cargo install cargo-apk --version 0.9.5
+      - name: Install cargo-apk2
+        run: cargo install cargo-apk2 --locked
       - name: Build APK
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-        run: cargo apk build --release --target aarch64-linux-android
+        run: cargo apk2 build --target aarch64-linux-android --lib --release
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: roblender-apk
-          path: target/release/apk/*.apk
+          path: target/aarch64-linux-android/release/apk/*.apk
