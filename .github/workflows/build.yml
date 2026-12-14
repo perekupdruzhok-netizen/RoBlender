@@ -1,4 +1,4 @@
-name: Build Roblender APK
+name: Build APK
 
 on: [push, workflow_dispatch]
 
@@ -6,39 +6,38 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Setup Android NDK
-        uses: nttld/setup-ndk@v1
-        id: setup-ndk
-        with:
-          ndk-version: r26d
-
-      - name: Install cargo-apk
-        run: cargo install cargo-apk --version 0.9.5
-
-      - name: Build APK
-        env:
-          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-        run: |
-          cargo apk build --release --target aarch64-linux-android
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: roblender-apk
-          path: target/release/apk/*.apk
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: aarch64-linux-android
+        
+    - name: Setup Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: '17'
+        
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+      
+    - name: Setup NDK
+      uses: nttld/setup-ndk@v1
+      id: setup-ndk
+      with:
+        ndk-version: r26d
+        
+    - name: Install cargo-apk
+      run: cargo install cargo-apk --version 0.9.5
+      
+    - name: Build APK
+      env:
+        ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+      run: cargo apk build --release --target aarch64-linux-android
+      
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: roblender-apk
+        path: target/release/apk/*.apk
