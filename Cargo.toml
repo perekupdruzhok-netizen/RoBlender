@@ -9,6 +9,7 @@ egui = "0.28"
 rbx_dom_weak = "3"
 rbx_xml = "3"
 rbx_types = "1"
+winit = "0.29"
 
 [profile.release]
 opt-level = "s"
@@ -17,6 +18,12 @@ codegen-units = 1
 strip = true
 
 [package.metadata.android]
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "roblender"
 package-name = "com.roblender.app"
 apk-name = "roblender"
 label = "Roblender"
